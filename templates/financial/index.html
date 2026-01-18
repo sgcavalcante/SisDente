@@ -1,0 +1,58 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Gestão Financeira{% endblock %}
+{% block header_actions %}<a href="{% url 'financial_transaction_create' %}" class="btn-primary">+ Nova Transação</a>{% endblock %}
+{% block content %}
+<div class="space-y-6">
+    <div class="grid grid-cols-4 gap-6">
+        <div class="card bg-green-50">
+            <p class="font-sans text-xs tracking-widest uppercase text-green-700">Receitas (Mês)</p>
+            <p class="font-display text-3xl font-bold text-green-800">R$ {{ total_income|floatformat:2 }}</p>
+        </div>
+        <div class="card bg-red-50">
+            <p class="font-sans text-xs tracking-widest uppercase text-red-700">Despesas (Mês)</p>
+            <p class="font-display text-3xl font-bold text-red-800">R$ {{ total_expenses|floatformat:2 }}</p>
+        </div>
+        <div class="card {% if balance >= 0 %}bg-blue-50{% else %}bg-orange-50{% endif %}">
+            <p class="font-sans text-xs tracking-widest uppercase {% if balance >= 0 %}text-blue-700{% else %}text-orange-700{% endif %}">Saldo (Mês)</p>
+            <p class="font-display text-3xl font-bold {% if balance >= 0 %}text-blue-800{% else %}text-orange-800{% endif %}">R$ {{ balance|floatformat:2 }}</p>
+        </div>
+        <div class="card">
+            <p class="font-sans text-xs tracking-widest uppercase text-ink-500">Pendente a Receber</p>
+            <p class="font-display text-3xl font-bold text-ink-900">R$ {{ pending_receivables|floatformat:2 }}</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-display text-xl font-semibold text-ink-900">Transações Recentes</h2>
+            <form method="get" class="flex gap-4">
+                <select name="type" class="form-input">
+                    <option value="">Todos</option>
+                    <option value="receita" {% if type_filter == 'receita' %}selected{% endif %}>Receitas</option>
+                    <option value="despesa" {% if type_filter == 'despesa' %}selected{% endif %}>Despesas</option>
+                </select>
+                <input type="month" name="month" value="{{ month_filter }}" class="form-input">
+                <button type="submit" class="btn-secondary">Filtrar</button>
+            </form>
+        </div>
+        
+        {% if transactions %}
+        <table class="table-editorial">
+            <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th><th></th></tr></thead>
+            <tbody>
+                {% for t in transactions %}
+                <tr>
+                    <td>{{ t.date|date:"d/m/Y" }}</td>
+                    <td class="font-medium">{{ t.description }}</td>
+                    <td>{{ t.category|default:"-" }}</td>
+                    <td><span class="status-badge {% if t.type == 'receita' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">{{ t.get_type_display }}</span></td>
+                    <td class="{% if t.type == 'receita' %}text-green-700{% else %}text-red-700{% endif %} font-medium">{% if t.type == 'receita' %}+{% else %}-{% endif %} R$ {{ t.value|floatformat:2 }}</td>
+                    <td class="text-right"><a href="{% url 'financial_transaction_edit' t.pk %}" class="font-sans text-sm text-accent-gold hover:underline mr-4">Editar</a><a href="{% url 'financial_transaction_delete' t.pk %}" class="font-sans text-sm text-red-600 hover:underline">Excluir</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p class="font-serif text-ink-500 text-center py-12">Nenhuma transação encontrada</p>{% endif %}
+    </div>
+</div>
+{% endblock %}

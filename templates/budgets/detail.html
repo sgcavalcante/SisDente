@@ -1,0 +1,59 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Orçamento #{{ budget.pk }}{% endblock %}
+{% block header_actions %}<a href="{% url 'budget_edit' budget.pk %}" class="btn-secondary">Editar</a><a href="{% url 'budget_delete' budget.pk %}" class="btn-danger ml-2">Excluir</a>{% endblock %}
+{% block content %}
+<div class="space-y-6">
+    <div class="grid grid-cols-3 gap-6">
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Paciente</p><p class="font-display text-xl font-semibold">{{ budget.patient.name }}</p></div>
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Status</p><p class="font-display text-xl font-semibold">{{ budget.get_status_display }}</p></div>
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Valor Total</p><p class="font-display text-xl font-semibold">R$ {{ budget.total_value|floatformat:2 }}</p></div>
+    </div>
+    <div class="card">
+        <h2 class="font-display text-xl font-semibold text-ink-900 mb-6">Itens do Orçamento</h2>
+        {% if items %}
+        <table class="table-editorial">
+            <thead><tr><th>Procedimento</th><th>Dente</th><th>Qtd</th><th>Valor Unit.</th><th>Total</th><th></th></tr></thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.tooth|default:"-" }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>R$ {{ item.unit_price|floatformat:2 }}</td>
+                    <td>R$ {{ item.total_price|floatformat:2 }}</td>
+                    <td class="text-right"><button onclick="removeItem({{ item.pk }})" class="font-sans text-sm text-red-600 hover:underline">Remover</button></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p class="font-serif text-ink-500 text-center py-8">Nenhum item adicionado</p>{% endif %}
+        <div class="mt-6 pt-6 border-t border-cream-300">
+            <h3 class="font-sans text-sm font-medium mb-4">Adicionar Item</h3>
+            <div class="grid grid-cols-5 gap-4">
+                <select id="procedure" class="form-input col-span-2"><option value="">Selecione um procedimento</option>{% for p in procedures %}<option value="{{ p.pk }}" data-price="{{ p.default_price }}">{{ p.name }}</option>{% endfor %}</select>
+                <input type="text" id="tooth" placeholder="Dente" class="form-input">
+                <input type="number" id="quantity" value="1" min="1" class="form-input">
+                <button onclick="addItem()" class="btn-primary">Adicionar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function addItem() {
+    const proc = document.getElementById('procedure');
+    const tooth = document.getElementById('tooth').value;
+    const qty = document.getElementById('quantity').value;
+    const price = proc.options[proc.selectedIndex].dataset.price || 0;
+    const desc = proc.options[proc.selectedIndex].text;
+    fetch('{% url "budget_add_item" budget.pk %}', {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}'},
+        body: JSON.stringify({procedure_id: proc.value, description: desc, tooth: tooth, quantity: qty, unit_price: price})
+    }).then(r => r.json()).then(d => { if(d.success) location.reload(); });
+}
+function removeItem(id) {
+    fetch('{% url "budget_remove_item" budget.pk 0 %}'.replace('0', id), {
+        method: 'POST', headers: {'X-CSRFToken': '{{ csrf_token }}'}
+    }).then(r => r.json()).then(d => { if(d.success) location.reload(); });
+}
+</script>
+{% endblock %}

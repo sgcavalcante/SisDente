@@ -1,0 +1,24 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Procedimentos{% endblock %}
+{% block header_actions %}<a href="{% url 'procedure_create' %}" class="btn-primary">+ Novo Procedimento</a>{% endblock %}
+{% block content %}
+<div class="card">
+    {% if procedures %}
+    <table class="table-editorial">
+        <thead><tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Duração</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            {% for procedure in procedures %}
+            <tr>
+                <td class="font-medium">{{ procedure.name }}</td>
+                <td>{{ procedure.category|default:"-" }}</td>
+                <td>R$ {{ procedure.default_price|floatformat:2 }}</td>
+                <td>{{ procedure.duration_minutes }} min</td>
+                <td><span class="status-badge {% if procedure.is_active %}bg-green-100 text-green-800{% else %}bg-gray-100 text-gray-800{% endif %}">{% if procedure.is_active %}Ativo{% else %}Inativo{% endif %}</span></td>
+                <td class="text-right"><a href="{% url 'procedure_edit' procedure.pk %}" class="font-sans text-sm text-accent-gold hover:underline mr-4">Editar</a><a href="{% url 'procedure_delete' procedure.pk %}" class="font-sans text-sm text-red-600 hover:underline">Excluir</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="font-serif text-ink-500 text-center py-12">Nenhum procedimento cadastrado</p>{% endif %}
+</div>
+{% endblock %}

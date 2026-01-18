@@ -1,0 +1,29 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Plano de Pagamento{% endblock %}
+{% block content %}
+<div class="space-y-6">
+    <div class="grid grid-cols-4 gap-6">
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Paciente</p><p class="font-display text-xl font-semibold">{{ plan.patient.name }}</p></div>
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Valor Total</p><p class="font-display text-xl font-semibold">R$ {{ plan.total_value|floatformat:2 }}</p></div>
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Parcelas</p><p class="font-display text-xl font-semibold">{{ plan.number_of_installments }}x</p></div>
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Status</p><p class="font-display text-xl font-semibold">{{ plan.get_status_display }}</p></div>
+    </div>
+    <div class="card">
+        <h2 class="font-display text-xl font-semibold text-ink-900 mb-6">Parcelas</h2>
+        <table class="table-editorial">
+            <thead><tr><th>Parcela</th><th>Valor</th><th>Vencimento</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                {% for inst in installments %}
+                <tr>
+                    <td>{{ inst.installment_number }}/{{ plan.number_of_installments }}</td>
+                    <td>R$ {{ inst.value|floatformat:2 }}</td>
+                    <td>{{ inst.due_date|date:"d/m/Y" }}</td>
+                    <td><span class="status-badge {% if inst.status == 'pago' %}bg-green-100 text-green-800{% elif inst.status == 'atrasado' %}bg-red-100 text-red-800{% else %}bg-blue-100 text-blue-800{% endif %}">{{ inst.get_status_display }}</span></td>
+                    <td class="text-right">{% if inst.status != 'pago' %}<a href="{% url 'payment_plan_pay_installment' plan.pk inst.pk %}" class="font-sans text-sm text-accent-gold hover:underline">Registrar Pagamento</a>{% else %}Pago em {{ inst.paid_date|date:"d/m/Y" }}{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

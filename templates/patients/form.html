@@ -1,0 +1,96 @@
+{% extends 'base_dashboard.html' %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+    <div class="card">
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-2 gap-6">
+                <div class="col-span-2">
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Nome Completo *</label>
+                    {{ form.name }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Email</label>
+                    {{ form.email }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Telefone</label>
+                    {{ form.phone }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">CPF</label>
+                    {{ form.cpf }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Data de Nascimento</label>
+                    {{ form.birth_date }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Gênero</label>
+                    {{ form.gender }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">CEP</label>
+                    {{ form.zip_code }}
+                </div>
+                
+                <div class="col-span-2">
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Endereço</label>
+                    {{ form.address }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Cidade</label>
+                    {{ form.city }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Estado</label>
+                    {{ form.state }}
+                </div>
+            </div>
+            
+            <div class="editorial-line my-8"></div>
+            
+            <h3 class="font-display text-lg font-semibold text-ink-900 mb-4">Informações Médicas</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Histórico Médico</label>
+                    {{ form.medical_history }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Alergias</label>
+                    {{ form.allergies }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Medicamentos em Uso</label>
+                    {{ form.medications }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Observações</label>
+                    {{ form.notes }}
+                </div>
+            </div>
+            
+            <div class="flex gap-4 pt-6">
+                <button type="submit" class="btn-primary">Salvar</button>
+                <a href="{% url 'patient_list' %}" class="btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

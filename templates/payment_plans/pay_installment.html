@@ -1,0 +1,14 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Registrar Pagamento{% endblock %}
+{% block content %}
+<div class="max-w-lg"><div class="card">
+    <h2 class="font-display text-2xl font-semibold text-ink-900 mb-6">Parcela {{ installment.installment_number }}/{{ plan.number_of_installments }}</h2>
+    <p class="font-serif text-ink-600 mb-6">Valor: R$ {{ installment.value|floatformat:2 }} | Vencimento: {{ installment.due_date|date:"d/m/Y" }}</p>
+    <form method="post" class="space-y-6">{% csrf_token %}
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Valor Pago</label>{{ form.paid_value }}</div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Data do Pagamento</label>{{ form.paid_date }}</div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Forma de Pagamento</label>{{ form.payment_method }}</div>
+        <div class="flex gap-4 pt-4"><button type="submit" class="btn-primary">Confirmar Pagamento</button><a href="{% url 'payment_plan_detail' plan.pk %}" class="btn-secondary">Cancelar</a></div>
+    </form>
+</div></div>
+{% endblock %}

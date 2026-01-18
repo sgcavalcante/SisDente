@@ -1,0 +1,13 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="max-w-lg"><div class="card">
+    <form method="post" class="space-y-6">{% csrf_token %}
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Título *</label>{{ form.title }}</div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Paciente *</label>{{ form.patient }}</div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Descrição</label>{{ form.description }}</div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Status</label>{{ form.status }}</div>
+        <div class="flex gap-4 pt-4"><button type="submit" class="btn-primary">Salvar</button><a href="{% url 'treatment_plan_list' %}" class="btn-secondary">Cancelar</a></div>
+    </form>
+</div></div>
+{% endblock %}

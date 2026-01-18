@@ -1,0 +1,23 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Orçamentos{% endblock %}
+{% block header_actions %}<a href="{% url 'budget_create' %}" class="btn-primary">+ Novo Orçamento</a>{% endblock %}
+{% block content %}
+<div class="card">
+    {% if budgets %}
+    <table class="table-editorial">
+        <thead><tr><th>Data</th><th>Paciente</th><th>Valor Total</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            {% for budget in budgets %}
+            <tr>
+                <td>{{ budget.created_at|date:"d/m/Y" }}</td>
+                <td class="font-medium">{{ budget.patient.name }}</td>
+                <td>R$ {{ budget.total_value|floatformat:2 }}</td>
+                <td><span class="status-badge {% if budget.status == 'aprovado' %}bg-green-100 text-green-800{% elif budget.status == 'rejeitado' %}bg-red-100 text-red-800{% else %}bg-blue-100 text-blue-800{% endif %}">{{ budget.get_status_display }}</span></td>
+                <td class="text-right"><a href="{% url 'budget_detail' budget.pk %}" class="font-sans text-sm text-accent-gold hover:underline">Ver</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="font-serif text-ink-500 text-center py-12">Nenhum orçamento cadastrado</p>{% endif %}
+</div>
+{% endblock %}

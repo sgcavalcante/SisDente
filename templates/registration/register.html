@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastro{% endblock %}
+
+{% block body %}
+<div class="min-h-screen bg-cream-100 flex">
+    <!-- Left Panel - Visual -->
+    <div class="w-1/2 bg-ink-900 flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-1/3 right-1/4 w-64 h-64 border border-cream-50 -rotate-12"></div>
+            <div class="absolute bottom-1/3 left-1/4 w-48 h-48 border border-cream-50 rotate-45"></div>
+        </div>
+        <div class="text-center z-10">
+            <p class="font-display text-6xl font-bold text-cream-50 mb-4">Comece</p>
+            <p class="font-display text-6xl font-bold italic text-accent-gold">Agora</p>
+            <div class="w-24 h-px bg-cream-50 mx-auto mt-8"></div>
+            <p class="font-serif text-cream-300 mt-6">Cadastro gratuito e sem compromisso</p>
+        </div>
+    </div>
+    
+    <!-- Right Panel - Form -->
+    <div class="w-1/2 flex items-center justify-center p-12">
+        <div class="w-full max-w-md">
+            <a href="{% url 'home' %}" class="font-display text-3xl font-bold tracking-tight text-ink-900 block mb-12">
+                SisDente
+            </a>
+            
+            <h1 class="font-display text-4xl font-bold text-ink-900 mb-2">Criar Conta</h1>
+            <p class="font-serif text-ink-600 mb-8">Preencha os dados abaixo para começar.</p>
+            
+            <form method="post" class="space-y-5">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                <div class="p-4 bg-red-50 border border-red-200 text-red-800">
+                    <ul class="font-sans text-sm list-disc list-inside">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                            <li>{{ field.label }}: {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Nome Completo</label>
+                    {{ form.name }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Email</label>
+                    {{ form.email }}
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">CRO</label>
+                        {{ form.cro }}
+                    </div>
+                    <div>
+                        <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Telefone</label>
+                        {{ form.phone }}
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Senha</label>
+                    {{ form.password1 }}
+                </div>
+                
+                <div>
+                    <label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Confirmar Senha</label>
+                    {{ form.password2 }}
+                </div>
+                
+                <button type="submit" class="btn-primary w-full">Criar Conta</button>
+            </form>
+            
+            <div class="mt-8 text-center">
+                <p class="font-sans text-sm text-ink-600">
+                    Já tem uma conta? 
+                    <a href="{% url 'login' %}" class="text-accent-gold hover:underline">Entrar</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

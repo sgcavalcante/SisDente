@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SisDente{% endblock %} | Gestão Odontológica</title>
+    
+    <!-- Google Fonts - Didone & Sans-serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FEFDFB',
+                            100: '#FDF9F3',
+                            200: '#FAF3E8',
+                            300: '#F5EBD9',
+                            400: '#EDE0C8',
+                            500: '#E5D5B7',
+                        },
+                        ink: {
+                            900: '#1A1A1A',
+                            800: '#2D2D2D',
+                            700: '#404040',
+                            600: '#525252',
+                            500: '#737373',
+                        },
+                        accent: {
+                            gold: '#B8860B',
+                            copper: '#B87333',
+                            sage: '#87A878',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'serif': ['Cormorant Garamond', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FDF9F3;
+            color: #1A1A1A;
+        }
+        
+        .form-input {
+            @apply w-full px-4 py-3 bg-cream-50 border border-cream-400 rounded-none focus:outline-none focus:border-ink-900 focus:ring-1 focus:ring-ink-900 font-sans text-sm transition-all duration-200;
+        }
+        
+        .form-input:focus {
+            background-color: #FEFDFB;
+        }
+        
+        .btn-primary {
+            @apply px-8 py-3 bg-ink-900 text-cream-50 font-sans text-sm tracking-widest uppercase hover:bg-ink-800 transition-all duration-300;
+        }
+        
+        .btn-secondary {
+            @apply px-8 py-3 border border-ink-900 text-ink-900 font-sans text-sm tracking-widest uppercase hover:bg-ink-900 hover:text-cream-50 transition-all duration-300;
+        }
+        
+        .btn-danger {
+            @apply px-8 py-3 bg-red-800 text-cream-50 font-sans text-sm tracking-widest uppercase hover:bg-red-900 transition-all duration-300;
+        }
+        
+        .editorial-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #1A1A1A, transparent);
+        }
+        
+        .sidebar-link {
+            @apply flex items-center gap-3 px-4 py-3 text-ink-700 font-sans text-sm tracking-wide hover:bg-cream-200 hover:text-ink-900 transition-all duration-200;
+        }
+        
+        .sidebar-link.active {
+            @apply bg-cream-300 text-ink-900 border-l-2 border-ink-900;
+        }
+        
+        .card {
+            @apply bg-cream-50 border border-cream-400 p-6;
+        }
+        
+        .table-editorial {
+            @apply w-full;
+        }
+        
+        .table-editorial th {
+            @apply text-left font-sans text-xs tracking-widest uppercase text-ink-500 pb-4 border-b border-cream-400;
+        }
+        
+        .table-editorial td {
+            @apply py-4 border-b border-cream-300 font-sans text-sm;
+        }
+        
+        .status-badge {
+            @apply inline-block px-3 py-1 text-xs font-sans tracking-wide uppercase;
+        }
+        
+        .geometric-accent {
+            position: relative;
+        }
+        
+        .geometric-accent::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 1px;
+            background: #1A1A1A;
+            top: 50%;
+            left: -60px;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #FAF3E8;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E5D5B7;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8860B;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen">
+    {% block body %}{% endblock %}
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

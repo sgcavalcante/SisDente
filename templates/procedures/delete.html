@@ -1,0 +1,9 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Excluir Procedimento{% endblock %}
+{% block content %}
+<div class="max-w-lg"><div class="card">
+    <h2 class="font-display text-2xl font-semibold text-ink-900 mb-4">Confirmar Exclusão</h2>
+    <p class="font-serif text-ink-600 mb-6">Tem certeza que deseja excluir o procedimento <strong>{{ procedure.name }}</strong>?</p>
+    <form method="post" class="flex gap-4">{% csrf_token %}<button type="submit" class="btn-danger">Sim, Excluir</button><a href="{% url 'procedure_list' %}" class="btn-secondary">Cancelar</a></form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}{{ plan.title }}{% endblock %}
+{% block header_actions %}<a href="{% url 'treatment_plan_edit' plan.pk %}" class="btn-secondary">Editar</a>{% endblock %}
+{% block content %}
+<div class="space-y-6">
+    <div class="grid grid-cols-3 gap-6">
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Paciente</p><p class="font-display text-xl font-semibold">{{ plan.patient.name }}</p></div>
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Status</p><p class="font-display text-xl font-semibold">{{ plan.get_status_display }}</p></div>
+        <div class="card"><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Criado em</p><p class="font-display text-xl font-semibold">{{ plan.created_at|date:"d/m/Y" }}</p></div>
+    </div>
+    <div class="card">
+        <h2 class="font-display text-xl font-semibold text-ink-900 mb-6">Etapas do Tratamento</h2>
+        {% if items %}
+        <div class="space-y-4">
+            {% for item in items %}
+            <div class="flex items-center justify-between p-4 border border-cream-300 {% if item.status == 'concluido' %}bg-green-50{% endif %}">
+                <div>
+                    <p class="font-sans font-medium">{{ item.order }}. {{ item.description }}</p>
+                    <p class="font-sans text-sm text-ink-500">Dente: {{ item.tooth|default:"-" }} | {{ item.get_status_display }}</p>
+                </div>
+                <div class="flex gap-2">
+                    {% if item.status != 'concluido' %}
+                    <button onclick="updateItemStatus({{ item.pk }}, 'em_andamento')" class="btn-secondary text-xs py-1 px-3">Em Andamento</button>
+                    <button onclick="updateItemStatus({{ item.pk }}, 'concluido')" class="btn-primary text-xs py-1 px-3">Concluir</button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}<p class="font-serif text-ink-500 text-center py-8">Nenhuma etapa adicionada</p>{% endif %}
+        <div class="mt-6 pt-6 border-t border-cream-300">
+            <h3 class="font-sans text-sm font-medium mb-4">Adicionar Etapa</h3>
+            <div class="grid grid-cols-4 gap-4">
+                <select id="procedure" class="form-input"><option value="">Procedimento</option>{% for p in procedures %}<option value="{{ p.pk }}">{{ p.name }}</option>{% endfor %}</select>
+                <input type="text" id="tooth" placeholder="Dente" class="form-input">
+                <input type="number" id="order" placeholder="Ordem" class="form-input">
+                <button onclick="addItem()" class="btn-primary">Adicionar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function addItem() {
+    const proc = document.getElementById('procedure');
+    const desc = proc.options[proc.selectedIndex].text;
+    fetch('{% url "treatment_plan_add_item" plan.pk %}', {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}'},
+        body: JSON.stringify({procedure_id: proc.value, description: desc, tooth: document.getElementById('tooth').value, order: document.getElementById('order').value})
+    }).then(r => r.json()).then(d => { if(d.success) location.reload(); });
+}
+function updateItemStatus(id, status) {
+    fetch('{% url "treatment_plan_update_item" plan.pk 0 %}'.replace('0', id), {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}'},
+        body: JSON.stringify({status: status})
+    }).then(r => r.json()).then(d => { if(d.success) location.reload(); });
+}
+</script>
+{% endblock %}

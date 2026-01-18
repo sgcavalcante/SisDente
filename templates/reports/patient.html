@@ -1,0 +1,48 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Relatório - {{ patient.name }}{% endblock %}
+{% block header_actions %}<button onclick="window.print()" class="btn-secondary">Imprimir</button>{% endblock %}
+{% block content %}
+<div class="space-y-8 print:space-y-4">
+    <div class="card print:shadow-none print:border">
+        <h2 class="font-display text-2xl font-semibold text-ink-900 mb-6">Dados do Paciente</h2>
+        <div class="grid grid-cols-3 gap-4">
+            <div><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Nome</p><p class="font-sans">{{ patient.name }}</p></div>
+            <div><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Telefone</p><p class="font-sans">{{ patient.phone|default:"-" }}</p></div>
+            <div><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Email</p><p class="font-sans">{{ patient.email|default:"-" }}</p></div>
+            <div><p class="font-sans text-xs tracking-widest uppercase text-ink-500">CPF</p><p class="font-sans">{{ patient.cpf|default:"-" }}</p></div>
+            <div><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Data de Nascimento</p><p class="font-sans">{{ patient.birth_date|date:"d/m/Y"|default:"-" }}</p></div>
+            <div><p class="font-sans text-xs tracking-widest uppercase text-ink-500">Cadastrado em</p><p class="font-sans">{{ patient.created_at|date:"d/m/Y" }}</p></div>
+        </div>
+    </div>
+    
+    <div class="card print:shadow-none print:border">
+        <h2 class="font-display text-xl font-semibold text-ink-900 mb-4">Histórico de Agendamentos</h2>
+        {% if appointments %}
+        <table class="table-editorial">
+            <thead><tr><th>Data</th><th>Procedimento</th><th>Status</th></tr></thead>
+            <tbody>{% for a in appointments %}<tr><td>{{ a.appointment_date|date:"d/m/Y" }}</td><td>{{ a.procedure.name|default:"Consulta" }}</td><td>{{ a.get_status_display }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {% else %}<p class="font-serif text-ink-500">Nenhum agendamento</p>{% endif %}
+    </div>
+    
+    <div class="card print:shadow-none print:border">
+        <h2 class="font-display text-xl font-semibold text-ink-900 mb-4">Orçamentos</h2>
+        {% if budgets %}
+        <table class="table-editorial">
+            <thead><tr><th>Data</th><th>Valor</th><th>Status</th></tr></thead>
+            <tbody>{% for b in budgets %}<tr><td>{{ b.created_at|date:"d/m/Y" }}</td><td>R$ {{ b.total_value|floatformat:2 }}</td><td>{{ b.get_status_display }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {% else %}<p class="font-serif text-ink-500">Nenhum orçamento</p>{% endif %}
+    </div>
+    
+    <div class="card print:shadow-none print:border">
+        <h2 class="font-display text-xl font-semibold text-ink-900 mb-4">Planos de Tratamento</h2>
+        {% if treatment_plans %}
+        <table class="table-editorial">
+            <thead><tr><th>Título</th><th>Status</th><th>Criado em</th></tr></thead>
+            <tbody>{% for t in treatment_plans %}<tr><td>{{ t.title }}</td><td>{{ t.get_status_display }}</td><td>{{ t.created_at|date:"d/m/Y" }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {% else %}<p class="font-serif text-ink-500">Nenhum plano de tratamento</p>{% endif %}
+    </div>
+</div>
+{% endblock %}

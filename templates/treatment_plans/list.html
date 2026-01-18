@@ -1,0 +1,23 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Planos de Tratamento{% endblock %}
+{% block header_actions %}<a href="{% url 'treatment_plan_create' %}" class="btn-primary">+ Novo Plano</a>{% endblock %}
+{% block content %}
+<div class="card">
+    {% if plans %}
+    <table class="table-editorial">
+        <thead><tr><th>Título</th><th>Paciente</th><th>Status</th><th>Criado em</th><th></th></tr></thead>
+        <tbody>
+            {% for plan in plans %}
+            <tr>
+                <td class="font-medium">{{ plan.title }}</td>
+                <td>{{ plan.patient.name }}</td>
+                <td><span class="status-badge {% if plan.status == 'concluido' %}bg-green-100 text-green-800{% elif plan.status == 'em_andamento' %}bg-blue-100 text-blue-800{% else %}bg-gray-100 text-gray-800{% endif %}">{{ plan.get_status_display }}</span></td>
+                <td>{{ plan.created_at|date:"d/m/Y" }}</td>
+                <td class="text-right"><a href="{% url 'treatment_plan_detail' plan.pk %}" class="font-sans text-sm text-accent-gold hover:underline">Ver</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="font-serif text-ink-500 text-center py-12">Nenhum plano de tratamento cadastrado</p>{% endif %}
+</div>
+{% endblock %}

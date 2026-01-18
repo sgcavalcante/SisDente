@@ -1,0 +1,140 @@
+{% extends 'base_dashboard.html' %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-4 gap-6">
+        <div class="card">
+            <p class="font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Total de Pacientes</p>
+            <p class="font-display text-4xl font-bold text-ink-900">{{ total_patients }}</p>
+        </div>
+        <div class="card">
+            <p class="font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Consultas Hoje</p>
+            <p class="font-display text-4xl font-bold text-ink-900">{{ today_appointments_count }}</p>
+        </div>
+        <div class="card">
+            <p class="font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Orçamentos Pendentes</p>
+            <p class="font-display text-4xl font-bold text-ink-900">{{ pending_budgets }}</p>
+        </div>
+        <div class="card">
+            <p class="font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Saldo do Mês</p>
+            <p class="font-display text-4xl font-bold {% if monthly_balance >= 0 %}text-green-700{% else %}text-red-700{% endif %}">
+                R$ {{ monthly_balance|floatformat:2 }}
+            </p>
+        </div>
+    </div>
+    
+    <!-- Financial Summary -->
+    <div class="grid grid-cols-3 gap-6">
+        <div class="card bg-green-50 border-green-200">
+            <p class="font-sans text-xs tracking-widest uppercase text-green-700 mb-2">Receitas do Mês</p>
+            <p class="font-display text-3xl font-bold text-green-800">R$ {{ monthly_revenue|floatformat:2 }}</p>
+        </div>
+        <div class="card bg-red-50 border-red-200">
+            <p class="font-sans text-xs tracking-widest uppercase text-red-700 mb-2">Despesas do Mês</p>
+            <p class="font-display text-3xl font-bold text-red-800">R$ {{ monthly_expenses|floatformat:2 }}</p>
+        </div>
+        <div class="card">
+            <p class="font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Balanço</p>
+            <p class="font-display text-3xl font-bold {% if monthly_balance >= 0 %}text-green-700{% else %}text-red-700{% endif %}">
+                R$ {{ monthly_balance|floatformat:2 }}
+            </p>
+        </div>
+    </div>
+    
+    <div class="grid grid-cols-2 gap-8">
+        <!-- Today's Appointments -->
+        <div class="card">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="font-display text-xl font-semibold text-ink-900">Agenda de Hoje</h2>
+                <a href="{% url 'appointment_create' %}" class="font-sans text-sm text-accent-gold hover:underline">+ Novo</a>
+            </div>
+            
+            {% if today_appointments %}
+            <div class="space-y-4">
+                {% for appointment in today_appointments %}
+                <div class="flex items-center justify-between py-3 border-b border-cream-300 last:border-0">
+                    <div>
+                        <p class="font-sans font-medium text-ink-900">{{ appointment.patient.name }}</p>
+                        <p class="font-sans text-sm text-ink-500">{{ appointment.procedure.name|default:"Consulta" }}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-sans font-medium text-ink-900">{{ appointment.appointment_time|time:"H:i" }}</p>
+                        <span class="status-badge {% if appointment.status == 'agendado' %}bg-blue-100 text-blue-800{% elif appointment.status == 'confirmado' %}bg-green-100 text-green-800{% elif appointment.status == 'concluido' %}bg-gray-100 text-gray-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">
+                            {{ appointment.get_status_display }}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="font-serif text-ink-500 text-center py-8">Nenhum agendamento para hoje</p>
+            {% endif %}
+        </div>
+        
+        <!-- Upcoming Appointments -->
+        <div class="card">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="font-display text-xl font-semibold text-ink-900">Próximos Agendamentos</h2>
+                <a href="{% url 'appointment_list' %}" class="font-sans text-sm text-accent-gold hover:underline">Ver todos</a>
+            </div>
+            
+            {% if upcoming_appointments %}
+            <div class="space-y-4">
+                {% for appointment in upcoming_appointments %}
+                <div class="flex items-center justify-between py-3 border-b border-cream-300 last:border-0">
+                    <div>
+                        <p class="font-sans font-medium text-ink-900">{{ appointment.patient.name }}</p>
+                        <p class="font-sans text-sm text-ink-500">{{ appointment.procedure.name|default:"Consulta" }}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-sans font-medium text-ink-900">{{ appointment.appointment_date|date:"d/m" }}</p>
+                        <p class="font-sans text-sm text-ink-500">{{ appointment.appointment_time|time:"H:i" }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="font-serif text-ink-500 text-center py-8">Nenhum agendamento próximo</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Pending Installments -->
+    {% if pending_installments %}
+    <div class="card">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-display text-xl font-semibold text-ink-900">Parcelas a Vencer</h2>
+            <a href="{% url 'payment_plan_list' %}" class="font-sans text-sm text-accent-gold hover:underline">Ver todos</a>
+        </div>
+        
+        <table class="table-editorial">
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Parcela</th>
+                    <th>Valor</th>
+                    <th>Vencimento</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for installment in pending_installments %}
+                <tr>
+                    <td>{{ installment.payment_plan.patient.name }}</td>
+                    <td>{{ installment.installment_number }}/{{ installment.payment_plan.number_of_installments }}</td>
+                    <td>R$ {{ installment.value|floatformat:2 }}</td>
+                    <td>{{ installment.due_date|date:"d/m/Y" }}</td>
+                    <td class="text-right">
+                        <a href="{% url 'payment_plan_pay_installment' installment.payment_plan.pk installment.pk %}" class="font-sans text-sm text-accent-gold hover:underline">Registrar Pagamento</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

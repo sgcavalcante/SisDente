@@ -1,0 +1,17 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="max-w-lg"><div class="card">
+    <form method="post" class="space-y-6">{% csrf_token %}
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Paciente *</label>{{ form.patient }}</div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Orçamento (opcional)</label>{{ form.budget }}</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Valor Total *</label>{{ form.total_value }}</div>
+            <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Nº de Parcelas *</label>{{ form.number_of_installments }}</div>
+        </div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Primeiro Vencimento *</label><input type="date" name="first_due_date" class="form-input" required></div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Observações</label>{{ form.notes }}</div>
+        <div class="flex gap-4 pt-4"><button type="submit" class="btn-primary">Criar Plano</button><a href="{% url 'payment_plan_list' %}" class="btn-secondary">Cancelar</a></div>
+    </form>
+</div></div>
+{% endblock %}

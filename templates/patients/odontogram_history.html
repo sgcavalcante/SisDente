@@ -1,0 +1,23 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Histórico do Odontograma - {{ patient.name }}{% endblock %}
+{% block header_actions %}<a href="{% url 'patient_detail' patient.pk %}" class="btn-secondary">Voltar</a>{% endblock %}
+{% block content %}
+<div class="card">
+    {% if history %}
+    <table class="table-editorial">
+        <thead><tr><th>Data</th><th>Dente</th><th>Status</th><th>Faces</th><th>Observações</th></tr></thead>
+        <tbody>
+            {% for h in history %}
+            <tr>
+                <td>{{ h.updated_at|date:"d/m/Y H:i" }}</td>
+                <td class="font-medium">{{ h.tooth_number }}</td>
+                <td>{{ h.get_status_display }}</td>
+                <td>{{ h.surfaces|default:"-" }}</td>
+                <td>{{ h.notes|default:"-"|truncatechars:50 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}<p class="font-serif text-ink-500 text-center py-12">Nenhum registro no histórico</p>{% endif %}
+</div>
+{% endblock %}

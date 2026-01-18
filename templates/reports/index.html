@@ -1,0 +1,40 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}Relatórios{% endblock %}
+{% block content %}
+<div class="space-y-6">
+    <div class="card">
+        <h2 class="font-display text-xl font-semibold text-ink-900 mb-6">Gerar Relatório de Paciente</h2>
+        <form method="get" action="{% url 'report_patient' %}" class="flex gap-4">
+            <select name="patient" class="form-input flex-1" required>
+                <option value="">Selecione um paciente</option>
+                {% for p in patients %}<option value="{{ p.pk }}">{{ p.name }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn-primary">Gerar Relatório</button>
+        </form>
+    </div>
+    
+    <div class="grid grid-cols-2 gap-6">
+        <div class="card">
+            <h2 class="font-display text-xl font-semibold text-ink-900 mb-6">Relatório Financeiro</h2>
+            <form method="get" action="{% url 'report_financial' %}" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Data Início</label><input type="date" name="start_date" class="form-input" required></div>
+                    <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Data Fim</label><input type="date" name="end_date" class="form-input" required></div>
+                </div>
+                <button type="submit" class="btn-primary">Gerar Relatório</button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h2 class="font-display text-xl font-semibold text-ink-900 mb-6">Relatório de Agendamentos</h2>
+            <form method="get" action="{% url 'report_appointments' %}" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Data Início</label><input type="date" name="start_date" class="form-input" required></div>
+                    <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Data Fim</label><input type="date" name="end_date" class="form-input" required></div>
+                </div>
+                <button type="submit" class="btn-primary">Gerar Relatório</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base_dashboard.html' %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="max-w-lg"><div class="card">
+    <form method="post" class="space-y-6">{% csrf_token %}
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Nome *</label>{{ form.name }}</div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Descrição</label>{{ form.description }}</div>
+        <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Categoria</label>{{ form.category }}</div>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Preço Padrão *</label>{{ form.default_price }}</div>
+            <div><label class="block font-sans text-xs tracking-widest uppercase text-ink-500 mb-2">Duração (min)</label>{{ form.duration_minutes }}</div>
+        </div>
+        <div class="flex items-center gap-2">{{ form.is_active }}<label class="font-sans text-sm">Procedimento ativo</label></div>
+        <div class="flex gap-4 pt-4"><button type="submit" class="btn-primary">Salvar</button><a href="{% url 'procedure_list' %}" class="btn-secondary">Cancelar</a></div>
+    </form>
+</div></div>
+{% endblock %}
